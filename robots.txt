@@ -1,3 +1,4 @@
+# Keep public pages and their assets available to search crawlers.
 User-agent: *
 Allow: /
 
