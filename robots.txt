@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pienora07.github.io/Ai-Vid-bundle-maxo/sitemap.xml
