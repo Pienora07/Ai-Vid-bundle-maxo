@@ -1,4 +1,4 @@
-/* Premium mobile-first refinements. Link this stylesheet from index.html to activate. */
+/* Premium mobile-first refinements & component responsiveness */
 :root {
   color-scheme: dark;
   --surface-raised: rgba(31, 23, 52, .94);
@@ -25,7 +25,8 @@ input {
 }
 
 .card-img,
-.hero-character-image {
+.hero-character-image,
+.details-hero-img {
   background: #211a34;
 }
 
@@ -45,7 +46,7 @@ input {
 }
 
 .modal-box {
-  max-height: min(90dvh, 760px);
+  max-height: min(92dvh, 840px);
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
@@ -67,13 +68,35 @@ input {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .03);
+  border: 1px solid var(--line);
+  transition: border-color .2s, background .2s;
+}
+
+.trial-item.active {
+  border-color: var(--cyan);
+  background: rgba(56, 225, 255, .08);
 }
 
 .trial-item small {
   display: block;
   color: var(--mute);
+}
+
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 600px) {
@@ -82,7 +105,7 @@ input {
   }
 
   header {
-    padding-block: 9px;
+    padding-block: 10px;
   }
 
   .brand {
@@ -105,15 +128,20 @@ input {
 
   .hero {
     gap: 28px;
-    padding: 36px 0 24px;
+    padding: 32px 0 24px;
   }
 
   .hero h1 {
-    font-size: clamp(38px, 11vw, 58px);
+    font-size: clamp(36px, 10.5vw, 56px);
   }
 
   .hero p {
     font-size: 16px;
+  }
+
+  .hero-cta-row {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .hero-art {
@@ -122,7 +150,7 @@ input {
 
   .quick-stats {
     gap: 10px;
-    margin: 24px 0 42px;
+    margin: 22px 0 36px;
   }
 
   .stat-item {
@@ -139,13 +167,93 @@ input {
     max-width: none;
   }
 
+  .filter-controls {
+    gap: 12px;
+  }
+
+  .category-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .category-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-pills .filter-chip {
+    flex: 0 0 auto;
+  }
+
   .bundle-grid {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
     gap: 16px;
   }
 
   .card-body {
     padding: 16px;
+  }
+
+  .card-secondary-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .share-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .calc-grid,
+  .thumb-preview-grid,
+  .counter-stats,
+  .prompt-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .growth-tools-section {
+    padding: 12px;
+    margin-bottom: 22px;
+  }
+
+  .tools-bar-note {
+    display: none;
+  }
+
+  .tools-btn-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .tools-btn-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tool-pill-btn {
+    flex: 0 0 auto;
+  }
+
+  .studio-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .studio-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .studio-tab {
+    flex: 0 0 auto;
+  }
+
+  .toolbar-controls {
+    width: 100%;
+    justify-content: space-between;
   }
 
   .seo-content {
@@ -155,19 +263,28 @@ input {
 
   .modal-box {
     max-height: 92dvh;
-    padding: 24px 18px 18px;
+    padding: 22px 16px 18px;
     border-radius: 18px;
   }
 
   .modal-title {
-    padding-right: 28px;
+    padding-right: 34px;
     font-size: 19px;
+  }
+
+  .details-actions {
+    flex-direction: column;
   }
 
   .toast-container {
     right: 12px;
     bottom: max(12px, env(safe-area-inset-bottom));
     left: 12px;
+  }
+
+  .back-to-top {
+    right: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom));
   }
 }
 
@@ -182,7 +299,17 @@ input {
   }
 
   .play {
-    display: none;
+    opacity: 1;
+    background: linear-gradient(to top, rgba(7, 5, 14, .55), transparent 55%);
+    align-items: flex-end;
+    justify-items: flex-end;
+    padding: 10px 12px;
+  }
+
+  .play i {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
   }
 }
 
